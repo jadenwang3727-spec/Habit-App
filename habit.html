@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journey to Greatness</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    :root {
+      --bg-1: #061820;
+      --bg-2: #122f42;
+      --panel: #102d47;
+      --panel-2: #18415e;
+      --accent: #6df8b0;
+      --accent-2: #f7f86f;
+      --text: #d8f4ff;
+      --muted: #89b8d0;
+      --border: #69c2e1;
+      --shadow: rgba(0, 0, 0, 0.35);
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      letter-spacing: 0.04em;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 60%, #0b1720 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .app-shell {
+      width: min(100%, 1080px);
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16,45,71,0.98), rgba(21,61,84,0.95));
+      border: 4px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 0 0 rgba(0,0,0,0.16), 0 32px 20px var(--shadow);
+      position: relative;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent 35%);
+    }
+
+    header {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 2.4vw, 2.8rem);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      font-size: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.75;
+      margin-top: 0.8rem;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 4px solid var(--accent);
+      border-radius: 0;
+      padding: 16px 20px;
+      background: #0c2f45;
+      color: var(--accent);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      transition: transform 120ms ease, background 180ms ease;
+      box-shadow: 0 12px 0 0 #0b2638;
+    }
+
+    .button-primary:hover {
+      transform: translateY(-2px);
+      background: #13556e;
+    }
+
+    .stats-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      margin-top: 22px;
+    }
+
+    .stat-card {
+      border: 4px solid var(--border);
+      padding: 18px;
+      background: #0a2436;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.7rem;
+      display: block;
+      letter-spacing: 0.12em;
+    }
+
+    .habit-form,
+    .habit-list,
+    .accountability {
+      display: grid;
+      gap: 18px;
+    }
+
+    .habit-form label,
+    .accountability label {
+      display: grid;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .habit-form input,
+    .habit-form textarea,
+    .accountability input {
+      width: 100%;
+      border: 3px solid var(--border);
+      border-radius: 0;
+      background: #091b2c;
+      color: var(--text);
+      padding: 14px 16px;
+      outline: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .habit-form input:focus,
+    .habit-form textarea:focus,
+    .accountability input:focus {
+      border-color: var(--accent);
+    }
+
+    .habit-form textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .full-width-card {
+      grid-column: 1 / -1;
+    }
+
+    .accountability-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .accountability-panel {
+      padding: 18px;
+      border: 4px solid var(--border);
+      background: #0a2436;
+      min-height: 210px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .accountability-title {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .accountability-card {
+      border: 3px solid var(--border);
+      background: #081a2d;
+      padding: 14px;
+      color: var(--text);
+    }
+
+    .accountability-card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .accountability-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+    }
+
+    .tip-card {
+      padding: 18px;
+      border: 4px solid var(--border);
+      min-height: 180px;
+      background: #0a2436;
+      display: grid;
+      gap: 12px;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .tip-card p {
+      margin: 0;
+      white-space: normal;
+    }
+
+    .tip-card .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .habit-item {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 4px solid var(--border);
+      background: #081a2d;
+    }
+
+    .habit-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .habit-header h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .habit-header small {
+      color: var(--accent);
+      display: block;
+      margin-top: 4px;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+    }
+
+    .habit-desc {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.82rem;
+    }
+
+    .progress-bar {
+      height: 14px;
+      width: 100%;
+      border: 4px solid var(--border);
+      background: #04121f;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 200ms ease;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.08);
+    }
+
+    .habit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 10px 16px;
+      border: 3px solid var(--border);
+      background: #0c2a41;
+      color: var(--text);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+
+    .pill.active {
+      background: #16455d;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tip-box {
+      background: #0b1d30;
+      border: 4px solid var(--border);
+      padding: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.82rem;
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+    }
+
+    .journey-topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .journey-topbar label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+    }
+
+    .journey-topbar select {
+      border: 3px solid var(--border);
+      border-radius: 0;
+      background: #091b2c;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .journey-map {
+      position: relative;
+      min-height: 280px;
+      padding: 18px;
+      border: 4px solid var(--border);
+      background: linear-gradient(180deg, #0f2a45 0%, #081725 40%, #081319 100%);
+      overflow: hidden;
+    }
+
+    .journey-map::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 60px;
+      height: 100px;
+      background: radial-gradient(circle at 40% 20%, rgba(163,225,255,0.12), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,163,0.12), transparent 28%);
+      pointer-events: none;
+    }
+
+    .map-scene {
+      position: relative;
+      height: 220px;
+      margin-bottom: 16px;
+    }
+
+    .mountain,
+    .cactus,
+    .temple,
+    .oasis {
+      position: absolute;
+      bottom: 24px;
+      filter: drop-shadow(0 0 12px rgba(0,0,0,0.35));
+    }
+
+    .mountain {
+      width: 180px;
+      height: 140px;
+      left: 12px;
+      background: linear-gradient(180deg, #1b4a66 0%, #0a2d40 100%);
+      clip-path: polygon(0% 100%, 15% 45%, 35% 70%, 50% 35%, 68% 65%, 87% 38%, 100% 100%);
+    }
+
+    .mountain::before {
+      content: '';
+      position: absolute;
+      left: 42px;
+      top: 16px;
+      width: 18px;
+      height: 32px;
+      background: rgba(255,255,255,0.22);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+
+    .temple {
+      width: 120px;
+      height: 78px;
+      right: 36px;
+      background: linear-gradient(180deg, #254b6a 0%, #13304c 100%);
+      border: 6px solid var(--border);
+      transform: skewX(-5deg);
+    }
+
+    .temple::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 10px;
+      width: 24px;
+      height: 24px;
+      background: rgba(255,255,255,0.14);
+      border: 4px solid rgba(109,248,176,0.65);
+    }
+
+    .oasis {
+      width: 140px;
+      height: 56px;
+      left: 46%;
+      bottom: 18px;
+      background: radial-gradient(circle at 50% 50%, #3bc4ff 0%, #0a2a3d 70%);
+      border-radius: 999px 999px 0 0;
+    }
+
+    .cactus {
+      width: 22px;
+      height: 78px;
+      left: 34%;
+      background: linear-gradient(180deg, #5fa775 0%, #3d8059 100%);
+      border: 3px solid #4ea36b;
+      border-radius: 12px;
+    }
+
+    .cactus::before,
+    .cactus::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 22px;
+      background: inherit;
+      border: inherit;
+      border-radius: 12px;
+    }
+
+    .cactus::before {
+      left: -12px;
+      top: 18px;
+    }
+
+    .cactus::after {
+      right: -12px;
+      top: 34px;
+    }
+
+    .journey-steps {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+    }
+
+    .journey-step {
+      width: 52px;
+      min-width: 52px;
+      height: 52px;
+      border: 4px solid var(--border);
+      background: rgba(0,0,0,0.2);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      position: relative;
+    }
+
+    .journey-step::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+
+    .journey-step--success {
+      background: linear-gradient(180deg, #7fffb8 0%, #19a27a 100%);
+      color: #042a1f;
+      box-shadow: 0 0 0 2px rgba(109,248,176,0.24);
+    }
+
+    .journey-step--faded {
+      background: rgba(109,248,176,0.14);
+      color: rgba(216,244,255,0.6);
+      border-color: rgba(109,248,176,0.35);
+      opacity: 0.55;
+    }
+
+    .journey-step--missed {
+      background: rgba(255,255,255,0.06);
+      color: rgba(216,244,255,0.35);
+      opacity: 0.28;
+    }
+
+    .journey-step span {
+      display: block;
+      font-size: 0.76rem;
+      line-height: 1.2;
+    }
+
+    .journey-legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .legend-dot.success {
+      background: #7fffb8;
+    }
+
+    .legend-dot.faded {
+      background: rgba(109,248,176,0.35);
+    }
+
+    .legend-dot.missed {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .calendar-day {
+      border: 4px solid var(--border);
+      background: #04121f;
+      padding: 18px 12px;
+      min-height: 100px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .calendar-day strong {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .calendar-day small {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .calendar-day--success {
+      background: linear-gradient(180deg, #7fffb8 0%, #19a27a 100%);
+      color: #042a1f;
+      border-color: #6df8b0;
+    }
+
+    .calendar-day--missed {
+      background: rgba(255,255,255,0.06);
+      color: rgba(216,244,255,0.85);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="card">
+      <div class="hero-copy">
+        <div class="eyebrow">Journey to Greatness</div>
+        <h1>Build habits with friends, momentum, and reward loops.</h1>
+        <p>Use psychology-backed cues, streaks, and accountability to make habit building fun, sustainable, and social.</p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <strong id="level-value">Level 1</strong>
+          <span>Growth stage</span>
+        </div>
+        <div class="stat-card" style="margin-top: 14px;">
+          <strong id="xp-value">0 XP</strong>
+          <span>Experience earned</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow">Launch your first habit</div>
+      <div class="habit-form">
+        <label>
+          Habit name
+          <input id="habit-name" type="text" placeholder="Morning walk, read 10 pages, journal" />
+        </label>
+        <label>
+          Why this habit matters
+          <textarea id="habit-note" placeholder="Make it specific and motivating"></textarea>
+        </label>
+        <label>
+          Accountability partner
+          <input id="friend-name" type="text" placeholder="Friend, family, accountability buddy" />
+        </label>
+        <button class="button-primary" id="add-habit">Add habit</button>
+      </div>
+    </section>
+    <section class="card tip-card">
+      <div class="eyebrow">Habit science tip</div>
+      <p id="tip-text">Track your streak day to day with a calendar view. The journey map stays as a cool way to see where you are on the path.</p>
+    </section>
+
+    <section class="card full-width-card">
+      <div class="eyebrow">Streak calendar</div>
+      <div class="calendar-grid" id="streak-calendar"></div>
+      <p class="footer-note">Track your habit day by day and keep your momentum visible.</p>
+    </section>
+
+    <section class="card full-width-card">
+      <div class="eyebrow">Accountability</div>
+      <div class="accountability-grid">
+        <div class="accountability-panel">
+          <div class="accountability-title">Partner progress</div>
+          <div id="partner-progress" class="accountability-list">
+            <p style="color: var(--muted);">Add a habit to invite accountability and compare progress.</p>
+          </div>
+        </div>
+        <div class="accountability-panel">
+          <div class="accountability-title">Your habits</div>
+          <div id="habits" class="habit-list">
+            <p style="color: var(--muted);">Add a habit to see progress, streaks, and friend check-ins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card full-width-card">
+      <div class="eyebrow">Journey map</div>
+      <div class="journey-topbar">
+        <label>
+          Habit
+          <select id="habit-selector"></select>
+        </label>
+        <div id="journey-title" style="color: var(--muted); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;">Track your path across recent days.</div>
+      </div>
+      <div class="journey-map" id="journey-map">
+        <div class="map-scene">
+          <div class="mountain"></div>
+          <div class="cactus"></div>
+          <div class="oasis"></div>
+          <div class="temple"></div>
+        </div>
+        <div class="journey-steps" id="journey-steps"></div>
+        <div class="journey-legend">
+          <div class="legend-item"><span class="legend-dot success"></span> Completed</div>
+          <div class="legend-item"><span class="legend-dot faded"></span> Faded progress</div>
+          <div class="legend-item"><span class="legend-dot missed"></span> Missed</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const habitNameInput = document.getElementById('habit-name');
+    const habitNoteInput = document.getElementById('habit-note');
+    const friendNameInput = document.getElementById('friend-name');
+    const habitsContainer = document.getElementById('habits');
+    const addHabitButton = document.getElementById('add-habit');
+    const tipText = document.getElementById('tip-text');
+    const levelValue = document.getElementById('level-value');
+    const xpValue = document.getElementById('xp-value');
+    const partnerProgress = document.getElementById('partner-progress');
+    const streakCalendar = document.getElementById('streak-calendar');
+    const habitSelector = document.getElementById('habit-selector');
+    const journeyTitle = document.getElementById('journey-title');
+    const journeySteps = document.getElementById('journey-steps');
+    const journeyMapContainer = document.getElementById('journey-map');
+
+    const psychologyTips = [
+      'A small habit is easier to keep, and consistency builds momentum faster than intensity.',
+      'Pair your habit with a trigger cue, like finishing your morning coffee before journaling.',
+      'Accountability increases follow-through: tell a friend, then check in together.',
+      'Reward yourself immediately after the habit to lock in the habit loop.',
+      'Focus on progress, not perfection: one completed day is better than a perfect plan later.'
+    ];
+
+    let habits = [];
+
+    function loadHabits() {
+      const stored = localStorage.getItem('habit-vibe-data');
+      habits = stored ? JSON.parse(stored) : [];
+      renderHabits();
+      updateStats();
+      rotateTip();
+    }
+
+    function saveHabits() {
+      localStorage.setItem('habit-vibe-data', JSON.stringify(habits));
+      updateStats();
+    }
+
+    function addHabit() {
+      const name = habitNameInput.value.trim();
+      if (!name) {
+        alert('Type a habit name to start your streak.');
+        habitNameInput.focus();
+        return;
+      }
+
+      const habit = {
+        id: Date.now(),
+        name,
+        note: habitNoteInput.value.trim(),
+        friend: friendNameInput.value.trim() || 'Your squad',
+        streak: 0,
+        lastCompleted: null,
+        xp: 0,
+        completedToday: false,
+        history: []
+      };
+
+      habits.unshift(habit);
+      habitNameInput.value = '';
+      habitNoteInput.value = '';
+      friendNameInput.value = '';
+      saveHabits();
+      renderHabits();
+    }
+
+    function toggleDoneAction(id) {
+      habits = habits.map(habit => {
+        if (habit.id !== id) return habit;
+
+        const today = new Date().toISOString().slice(0, 10);
+        const doneToday = habit.lastCompleted === today;
+
+        if (doneToday) {
+          habit.completedToday = false;
+          habit.streak = Math.max(0, habit.streak - 1);
+          habit.xp = Math.max(0, habit.xp - 10);
+          updateHabitHistory(habit, today, false);
+        } else {
+          habit.completedToday = true;
+          habit.lastCompleted = today;
+          habit.streak += 1;
+          habit.xp += 15;
+          if (habit.streak % 7 === 0) habit.xp += 20;
+          updateHabitHistory(habit, today, true);
+        }
+      return habit;
+      });
+
+      saveHabits();
+      renderHabits();
+      rotateTip();
+    }
+
+    function renderHabits() {
+      if (!habits.length) {
+        habitsContainer.innerHTML = '<p style="color: var(--muted);">Create a habit to begin. Each habit is a mini accountability system with streaks and daily wins.</p>';
+        return;
+      }
+
+      habitsContainer.innerHTML = habits.map(habit => {
+        const progress = Math.min(100, habit.streak * 12);
+        const doneToday = habit.lastCompleted === new Date().toISOString().slice(0, 10);
+
+        return `
+          <article class="habit-item">
+            <div class="habit-header">
+              <div>
+                <h3>${habit.name}</h3>
+                <small>${habit.friend ? `Buddy: ${habit.friend}` : 'No partner yet'}</small>
+              </div>
+              <button class="pill ${doneToday ? 'active' : ''}" onclick="toggleDone(${habit.id})">
+                ${doneToday ? 'Done today' : 'Mark done'}
+              </button>
+            </div>
+            <p class="habit-desc">${habit.note || 'No note yet — why this habit matters?'}</p>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progress}%"></div>
+            </div>
+            <div class="habit-actions">
+              <span class="pill">Streak: ${habit.streak} days</span>
+              <span class="pill">XP: ${habit.xp}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getTotalXP() {
+      return habits.reduce((sum, habit) => sum + habit.xp, 0);
+    }
+
+    function getLevel(totalXP) {
+      return Math.min(12, Math.floor(totalXP / 70) + 1);
+    }
+
+    function updateStats() {
+      const xp = getTotalXP();
+      xpValue.textContent = `${xp} XP`;
+      levelValue.textContent = `Level ${getLevel(xp)}`;
+    }
+
+    function updateHabitHistory(habit, date, done) {
+      if (!Array.isArray(habit.history)) habit.history = [];
+      const existing = habit.history.find(entry => entry.date === date);
+      if (existing) {
+        existing.done = done;
+      } else {
+        habit.history.push({ date, done });
+      }
+      habit.history.sort((a, b) => a.date.localeCompare(b.date));
+      habit.history = habit.history.slice(-14);
+    }
+
+    function buildDayTimeline(habit, days = 10) {
+      const today = new Date();
+      const historyMap = (habit.history || []).reduce((map, entry) => {
+        map[entry.date] = entry.done;
+        return map;
+      }, {});
+
+      return Array.from({ length: days }, (_, index) => {
+        const day = new Date(today);
+        day.setDate(today.getDate() - (days - 1 - index));
+        const date = day.toISOString().slice(0, 10);
+        return {
+          date,
+          label: `Day ${index + 1}`,
+          done: Boolean(historyMap[date])
+        };
+      });
+    }
+
+    function getSelectedHabit() {
+      const selectedId = habitSelector?.value;
+      return habits.find(habit => String(habit.id) === selectedId) || habits[0];
+    }
+
+    function populateHabitSelector() {
+      if (!habitSelector) return;
+      habitSelector.innerHTML = habits.length
+        ? habits.map(habit => `<option value="${habit.id}">${habit.name}</option>`).join('')
+        : '<option value="">No habits yet</option>';
+      if (!habitSelector.value && habits.length) {
+        habitSelector.value = String(habits[0].id);
+      }
+    }
+
+    function renderJourneyMap() {
+      if (!journeySteps) return;
+      const habit = getSelectedHabit();
+      if (!habit) {
+        journeyTitle.textContent = 'Add your first habit to unlock the map.';
+        journeySteps.innerHTML = '';
+        return;
+      }
+
+      populateHabitSelector();
+      journeyTitle.textContent = `Journey map for ${habit.name}`;
+      const days = buildDayTimeline(habit, 10);
+      const recentMissCount = (() => {
+        let count = 0;
+        for (let i = days.length - 1; i >= 0; i -= 1) {
+          if (days[i].done) break;
+          count += 1;
+        }
+        return count;
+      })();
+
+      const successPositions = days
+        .map((day, idx) => ({ day, idx }))
+        .filter(item => item.day.done)
+        .map(item => item.idx);
+
+      const fadedSuccessCount = (!days[days.length - 1].done ? Math.min(successPositions.length, recentMissCount) : 0);
+      const latestSuccessPositions = successPositions.slice(-fadedSuccessCount);
+
+      journeySteps.innerHTML = days.map((day, index) => {
+        let status = 'journey-step--missed';
+        if (day.done) {
+          const successIndex = successPositions.indexOf(index);
+          const isFaded = successIndex >= successPositions.length - fadedSuccessCount;
+          status = isFaded ? 'journey-step--faded' : 'journey-step--success';
+        }
+        return `
+          <div class="journey-step ${status}" title="${day.label}: ${day.done ? 'Completed' : 'Missed'}">
+            <span>${day.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      renderStreakCalendar();
+      renderAccountability();
+    }
+
+    function renderAccountability() {
+      if (!partnerProgress) return;
+      const habit = getSelectedHabit();
+      if (!habit) {
+        partnerProgress.innerHTML = '<p style="color: var(--muted);">Add a habit to invite accountability and compare progress.</p>';
+        return;
+      }
+
+      const partners = habit.friend
+        .split(',')
+        .map(name => name.trim())
+        .filter(Boolean);
+
+      if (!partners.length) {
+        partnerProgress.innerHTML = '<p style="color: var(--muted);">No accountability partner added yet.</p>';
+        return;
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const doneToday = habit.lastCompleted === today;
+      partnerProgress.innerHTML = partners.map(partner => `
+        <div class="accountability-card">
+          <strong>${partner}</strong>
+          <small>Same habit: ${habit.name}</small>
+          <span>${doneToday ? 'Completed today' : 'Missed today'}</span>
+          <span>Shared streak: ${habit.streak} days</span>
+          <small>${habit.history.length ? `Last checked in ${habit.lastCompleted}` : 'No history yet'}</small>
+        </div>
+      `).join('');
+    }
+
+    function renderStreakCalendar() {
+      if (!streakCalendar) return;
+      const habit = getSelectedHabit();
+      if (!habit) {
+        streakCalendar.innerHTML = '<p style="color: var(--muted);">Add a habit to see your streak calendar.</p>';
+        return;
+      }
+
+      const days = buildDayTimeline(habit, 14);
+      streakCalendar.innerHTML = days.map(day => {
+        const status = day.done ? 'calendar-day--success' : 'calendar-day--missed';
+        return `
+          <div class="calendar-day ${status}" title="${day.date}: ${day.done ? 'Completed' : 'Missed'}">
+            <strong>${new Date(day.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}</strong>
+            <small>${day.done ? 'Completed' : 'Missed'}</small>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function rotateTip() {
+      const randomIndex = Math.floor(Math.random() * psychologyTips.length);
+      tipText.textContent = psychologyTips[randomIndex];
+    }
+
+    addHabitButton.addEventListener('click', () => { addHabit(); renderJourneyMap(); });
+    habitSelector?.addEventListener('change', () => { renderJourneyMap(); });
+    window.toggleDone = function(id) {
+      toggleDoneAction(id);
+      renderJourneyMap();
+    };
+    window.addEventListener('load', () => {
+      loadHabits();
+      renderJourneyMap();
+    });
+  </script>
+</body>
+</html>
